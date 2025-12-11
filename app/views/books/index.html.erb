@@ -1,0 +1,36 @@
+<div class="container mt-3">
+  <div class="row">
+
+    <div class="col-md-3">
+      <%= render 'books/info_and_form', user: @user, new_book: @new_book %>
+    </div>
+
+    <div class="col-md-8 offset-md-1">
+      <div>
+        <h2>Books</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Title</th>
+              <th>Opinion</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @books.each do |book| %>
+              <tr>
+                <td>
+                  <%= link_to user_path(book.user) do %>
+                    <%= image_tag 'no_image.jpg'%>
+                  <% end %>
+                </td>
+                <td><%= link_to book.title, book_path(book) %></td>
+                <td><%= book.body %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

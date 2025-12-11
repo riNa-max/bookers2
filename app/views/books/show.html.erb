@@ -1,0 +1,29 @@
+<div class="container mt-3">
+  <div class="row">
+
+    <div class="col-md-3">
+      <%= render 'books/info_and_form', user: @user, new_book: @new_book %>
+    </div>
+
+    <div class="col-md-8 offset-md-1">
+      <h2>Book detail</h2>
+      <table class="table">
+        <tbody>
+          <tr>
+            <td>
+              <%= image_tag 'no_image.jpg'%><br>
+              <%= link_to @user.name, user_path(@user) %>
+            </td>
+            <td><%= link_to @book.title, book_path(@book) %></td>
+            <td><%= @book.body %></td>
+            <% if @book.user == current_user %>
+              <td><%= link_to "Edit", edit_book_path %></td>
+              <td><%= link_to "Destroy", book_path, method: :delete, "data-confirm" => "本当に削除しますか？" %></td>
+            <% end %>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+

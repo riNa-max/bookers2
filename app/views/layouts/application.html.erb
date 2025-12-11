@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Bookers2</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <script src="https://kit.fontawesome.com/c56838bebd.js" crossorigin="anonymous"></script>
+    <%= stylesheet_pack_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+  </head>
+
+  <body>
+<header class="bg-dark text-white">
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <div class="navbar-brand">
+        <p><%= link_to "Bookers", root_path, class: 'nav-link text-white' %></p>
+      </div>
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ml-auto">
+
+          <% if user_signed_in? %>
+            <li class="nav-item">
+              <%= link_to user_path(current_user), class: 'nav-link text-white' do %>
+                <i class="fa-solid fa-house me-1"></i> Home
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to users_path, class: 'nav-link text-white' do %>
+                <i class="fa-solid fa-users me-1"></i> Users
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to books_path, class: 'nav-link text-white' do %>
+                <i class="fa-solid fa-book-open me-1"></i> Books
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to destroy_user_session_path, method: :delete, class: 'nav-link text-white' do %>
+                <i class="fa-solid fa-sign-out-alt me-1"></i> Log out
+              <% end %>
+            </li>
+          <% else %>
+            <li class="nav-item">
+              <%= link_to root_path, class: 'nav-link text-white' do %>
+                <i class="fa-solid fa-house me-1"></i> Home
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to about_path, class: 'nav-link text-white' do %>
+                <i class="fa-solid fa-link me-1"></i> About
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to new_user_registration_path, class: 'nav-link text-white' do %>
+                <i class="fa-solid fa-user-plus me-1"></i> Sign up
+              <% end %>
+            </li>
+            <li class="nav-item">
+              <%= link_to new_user_session_path, class: 'nav-link text-white' do %>
+                <i class="fa-solid fa-sign-in-alt me-1"></i> Log in
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+</header>
+  <% if flash[:notice] %>
+    <p class="flash-notice"><%= flash[:notice] %></p>
+  <% end %>
+
+    <%= yield %>
+  
+<footer class="text-center mt-5">CopyRight Infratop.inc</footer>
+</body>
+</html>
